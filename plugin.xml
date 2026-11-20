@@ -1,8 +1,0 @@
-<plugin>
-    <name>pbook Importer</name>
-    <description>Import .pbook files reading the Metadata and updating it accordingly.</description>
-    <author>Massimo Savazzi</author>
-    <version>1.0.0</version>
-    <type>file_types</type>
-    <file_types>pbook</file_types>
-</plugin>

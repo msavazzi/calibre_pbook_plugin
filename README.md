@@ -1,65 +1,43 @@
-# PBook Importer Calibre Plugin
+# PBook Importer per Calibre
 
-## Overview
-PBook Importer is a **Calibre plugin** that allows you to manage and import metadata from `.pbook` files, treating them as ebooks inside Calibre.
+Il plugin registra **PBOOK** come formato per le schede dei libri fisici. Calibre conserva il file `.pbook` nella biblioteca, legge i metadati incorporati e mostra il contenuto del file nel visualizzatore integrato.
 
-The `.pbook` file format is a simple text-based format (similar to TOML) with key-value pairs under a `[metadata]` section.  
-This plugin reads that metadata and updates the Calibre database accordingly.
+## Installazione
 
----
+1. In Calibre apri **Preferenze → Plugin → Carica plugin da file** e seleziona [PBook Importer.zip](PBook%20Importer.zip). Il nome interno è lo stesso della versione 1.1.0, quindi Calibre la aggiorna.
+2. Riavvia Calibre.
+3. Al primo caricamento della versione 1.2.1 o successiva, il plugin abilita **PBOOK** nel visualizzatore interno. Puoi cambiare la scelta in **Preferenze → Comportamento**. Se hai associato il doppio clic a un'altra azione, ripristina **Visualizza**.
+4. Se uno stesso libro ha più formati e vuoi che il doppio clic apra PBOOK, porta **PBOOK** sopra gli altri formati nell'ordine di preferenza. Puoi anche aprire il singolo formato dal pannello dei dettagli del libro.
 
-## Example `.pbook` file
+Per creare lo ZIP a partire dal sorgente, inserisci `__init__.py` e `plugin-import-name-pbook_import.txt` alla radice dell'archivio.
 
-```toml
+## Utilizzo
+
+- Aggiungi il file tramite **Aggiungi libri**. Titolo, autori, editore, data di pubblicazione, lingua, ISBN valido e tag vengono letti dal file. Alle schede viene assegnato il tag `Physical`. La fonte, se presente, è disponibile come tag.
+- Cerca i libri fisici con `formats:PBOOK` o `tags:=Physical`. Restano disponibili le normali ricerche per titolo, autore, editore e ISBN.
+- Per correggere una scheda già importata con la versione precedente, apri **Modifica metadati**, seleziona **PBOOK** nell'elenco dei formati e usa il pulsante per impostare i metadati dal formato selezionato. Puoi mantenere la scheda e gli altri formati già presenti.
+- **Scarica metadati** usa titolo, autori e identificatori della scheda di Calibre. Le modifiche al catalogo e i metadati scaricati non riscrivono automaticamente il file PBOOK. Il visualizzatore mostra il contenuto del file originale.
+
+## Esempio
+
+```ini
 [metadata]
-title=Book Title
-author=Book Author
-publisher=Book Publisher
-ISBN=9788888888888
-source=Library Archive
-publication_date=2025-01-01
-language=en
-tag=Physical, ToRead, Favorite
+title=I vostri nomi sono scritti nei cieli
+author=Davide Perillo
+publisher=Rizzoli
+isbn=9788817163835
+source=Archivio
+publication_date=2025-01-02
+language=it
+tag=Physical
 ```
 
----
+Il lettore accetta file UTF-8 e Latin-1. L'importazione, la ricerca e la visualizzazione sono state verificate su Calibre 9.16 per Windows.
 
-## Features
-- Imports `.pbook` files as if they were real ebooks.
-- Reads metadata and updates Calibre fields:
-  - **Title**
-  - **Author(s)**
-  - **Publisher**
-  - **ISBN**
-  - **Language**
-  - **Tags**
-  - **Source** (as optional tag)
-- Supports UTF-8 and Latin-1 encoded `.pbook` files.
-- Compatible with Windows, macOS, and Linux.
+## Riferimenti
 
----
+- [API dei plugin Calibre](https://manual.calibre-ebook.com/plugins.html)
+- [Visualizzazione e preferenze dei formati nel manuale](https://manual.calibre-ebook.com/gui.html#view)
+- [Scelta del formato e del visualizzatore nel fork Calibre](https://github.com/msavazzi/calibre/blob/master/src/calibre/gui2/actions/view.py)
 
-## Requirements
-- **Calibre version 6.8.0 or newer**
-
----
-
-## Installation
-1. Save the plugin Python file (e.g., `pbook_importer.py`).
-2. Open Calibre → Preferences → Plugins → Load plugin from file.
-3. Select the `pbook_importer.py` file and install it.
-4. Restart Calibre.
-
----
-
-## Usage
-1. Add a `.pbook` file to your Calibre library.
-2. The plugin will parse the metadata and update the Calibre entry automatically.
-3. The `.pbook` entry will behave like a regular ebook in Calibre.
-
----
-
-## License
-This project is licensed under the **GPL v3 License**.
-
-© 2025 Massimo Savazzi
+GPL v3 · © 2025 Massimo Savazzi
